@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thestakingstation.github.io/wukong-hub/sitemap.xml
+Sitemap: https://thestakingstation.github.io/Wukong-hub/sitemap.xml
