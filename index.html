@@ -294,7 +294,7 @@
     </footer>
   </div>
 
-  <script>
+    <script>
     const s = document.createElement('script');
     s.src = 'data.js?t=' + Date.now();
     s.onload = renderDynamicContent;
@@ -303,8 +303,104 @@
     function renderDynamicContent() {
       if (typeof WUKONG_DATA === 'undefined') return;
       const hasDiscord = Boolean(WUKONG_DATA.discordInvite && WUKONG_DATA.discordInvite.trim() !== "");
+
       if (WUKONG_DATA.runewagerUrl) document.querySelectorAll('.runewager-link').forEach(a => a.href = WUKONG_DATA.runewagerUrl);
       if (WUKONG_DATA.castleUrl) document.querySelectorAll('.castle-link').forEach(a => a.href = WUKONG_DATA.castleUrl);
+
       document.querySelectorAll('.discord-link').forEach(link => {
         if (hasDiscord) {
+          link.href = WUKONG_DATA.discordInvite;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.classList.remove('btn-disabled');
+          link.classList.add('btn-discord');
+          link.textContent = 'Join Wukong Discord';
+        }
+      });
+
+      const tipsContainer = document.getElementById('aiTipsContainer');
+      if (tipsContainer && WUKONG_DATA.aiTips) {
+        tipsContainer.innerHTML = WUKONG_DATA.aiTips.map(tip => `
+          <article class="card card-featured">
+            <div class="tip-meta"><span>${tip.sport}</span><span class="badge badge-accent">${tip.badge}</span></div>
+            <div><div class="tip-pick">${tip.pick}</div><p style="margin-top:6px;">${tip.analysis}</p></div>
+            <div class="tip-stats">
+              <span class="stat-pill">Model Rating: <strong>${tip.rating}</strong></span>
+              <span class="stat-pill">Stake: <strong>${tip.stake}</strong></span>
+              <span class="stat-pill">Min Odds: <strong>${tip.minOdds}</strong></span>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const lbSub = document.getElementById('leaderboardSubtitle');
+      if (lbSub && WUKONG_DATA.leaderboardMonth) {
+        lbSub.innerHTML = `${WUKONG_DATA.leaderboardMonth} • Verified volume under codes <strong>huatgold</strong> &amp; <strong>wukong</strong>.`;
+      }
+      const lbBody = document.getElementById('leaderboardBody');
+      if (lbBody && WUKONG_DATA.leaderboard) {
+        lbBody.innerHTML = WUKONG_DATA.leaderboard.map(row => `
+          <tr><td><strong>#${row.rank}</strong></td><td><strong>${row.user}</strong></td><td>${row.site}</td><td>${row.wagered}</td><td style="color:var(--gold);font-weight:800;">${row.prize}</td></tr>
+        `).join('');
+      }
+
+      const storeContainer = document.getElementById('storeContainer');
+      if (storeContainer && WUKONG_DATA.storeItems) {
+        storeContainer.innerHTML = WUKONG_DATA.storeItems.map(item => `
+          <article class="card card-gold">
+            <div>
+              <span class="badge badge-gold">${item.category}</span>
+              <h3 style="margin-top:10px;">${item.name}</h3>
+              <div class="store-price" style="margin-top:4px;">${item.points}</div>
+              <p style="margin-top:8px;">${item.desc}</p>
+            </div>
+            <a href="${hasDiscord ? WUKONG_DATA.discordInvite : '#partners'}" ${hasDiscord ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn ${hasDiscord ? 'btn-gold' : 'btn-outline'} btn-sm">
+              ${hasDiscord ? 'Redeem in Discord' : 'Tracked via Partners'}
+            </a>
+          </article>
+        `).join('');
+      }
+
+      const bountiesContainer = document.getElementById('bountiesContainer');
+      if (bountiesContainer && WUKONG_DATA.bounties) {
+        bountiesContainer.innerHTML = WUKONG_DATA.bounties.map(b => `
+          <article class="card">
+            <div><span class="badge badge-accent">${b.tag}</span><h3 style="margin-top:10px;">${b.title}</h3><p style="margin-top:6px;">${b.desc}</p></div>
+          </article>
+        `).join('');
+      }
+    }
+
+    function copyCode(code, btn) {
+      navigator.clipboard.writeText(code).then(() => {
+        const o = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = o; }, 1800);
+      });
+    }
+
+    function switchStrategyTab(id, btn) {
+      document.querySelectorAll('.strat-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.strat-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('strat-' + id).classList.add('active');
+    }
+
+    function calculateVIP() {
+      const w = Math.max(0, parseFloat(document.getElementById('wagerInput').value) || 0);
+      let t = 'Below Tier 1', r = 0;
+      if (w >= 200000) { t = 'Tier 4 • Monkey King'; r = 0.0030; }
+      else if (w >= 75000) { t = 'Tier 3 • Champion'; r = 0.0022; }
+      else if (w >= 25000) { t = 'Tier 2 • Vanguard'; r = 0.0015; }
+      else if (w >= 5000) { t = 'Tier 1 • Initiate'; r = 0.0010; }
+      document.getElementById('tierName').textContent = t;
+      document.getElementById('tierRate').textContent = (r * 100).toFixed(2) + '%';
+      document.getElementById('monthlyRebate').textContent = '$' + (w * r).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('giftPoints').textContent = Math.floor(w / 100).toLocaleString('en-US') + ' pts';
+    }
+    calculateVIP();
+  </script>
+</body>
+</html>
+
     
