@@ -184,8 +184,8 @@
           <article class="card card-featured"><div class="tip-meta"><span>ESPORTS • CS2 / LoL</span><span class="badge badge-accent">LIVE MODEL</span></div><div><div class="tip-pick">Map 1 Total Rounds Over 21.5</div><p style="margin-top:6px;">Balanced pistol win rates and side conversion metrics.</p></div><div class="tip-stats"><span class="stat-pill">Rating: <strong>76/100</strong></span><span class="stat-pill">Stake: <strong>1.0u</strong></span></div></article>
         </div>
         <div class="calc-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
-          <div><h3 style="margin:0 0 4px;">Wukong VIP Discord Server — Launching Soon</h3><p style="margin:0; color:var(--muted); font-size:.92rem;">Register on Runewager (<strong>huatgold</strong>) or Castle (<strong>wukong</strong>) now—early volume is tracked automatically.</p></div>
-          <a href="#partners" class="btn btn-disabled discord-link">Discord Launching Soon</a>
+          <div><h3 style="margin:0 0 4px;">Wukong VIP Discord Server</h3><p style="margin:0; color:var(--muted); font-size:.92rem;">Register on Runewager (<strong>huatgold</strong>) or Castle (<strong>wukong</strong>) now—early volume is tracked automatically.</p></div>
+          <a href="#partners" class="https://discord.gg/dck7DfBAy6">new discord</a>
         </div>
       </section>
 
@@ -307,14 +307,14 @@
       if (WUKONG_DATA.runewagerUrl) document.querySelectorAll('.runewager-link').forEach(a => a.href = WUKONG_DATA.runewagerUrl);
       if (WUKONG_DATA.castleUrl) document.querySelectorAll('.castle-link').forEach(a => a.href = WUKONG_DATA.castleUrl);
 
-      document.querySelectorAll('.discord-link').forEach(link => {
+      document.querySelectorAll('https://discord.gg/dck7DfBAy6').forEach(link => {
         if (hasDiscord) {
           link.href = WUKONG_DATA.discordInvite;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
           link.classList.remove('btn-disabled');
           link.classList.add('btn-discord');
-          link.textContent = 'Join Wukong Discord';
+          link.textContent = 'Join Wukong Discord https://discord.gg/dck7DfBAy6';
         }
       });
 
@@ -399,7 +399,7 @@
       document.getElementById('giftPoints').textContent = Math.floor(w / 100).toLocaleString('en-US') + ' pts';
     }
     calculateVIP();
-  </script>
+  <script src="tools.js"></script>
 </body>
 </html>
 
