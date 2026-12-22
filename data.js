@@ -1,10 +1,9 @@
 const WUKONG_DATA = {
-  discordInvite: "",discordInvite: "https://discord.gg/dck7DfBAy6",
+  discordInvite: "https://discord.gg/dck7DfBAy6",
   
-  runewagerUrl: "https://runewager.com",
-  castleUrl: "https://castle.com",
+  freecashUrl: "https://freecash.com/r/147BFD"
 
-  aiTips: [
+  aiTips: 
     {
       sport: "SOCCER • PREMIER LEAGUE",
       badge: "HIGH EDGE",
@@ -85,6 +84,34 @@ const WUKONG_DATA = {
       name: "$50 Cash Reload",
       points: "450 pts",
       desc: "Zero-wager $50 balance credit on Runewager or Castle."
+    }
+  ],
+
+  gptOffers: [
+    {
+      name: "Freecash Fast Payouts",
+      payout: "$15–$50",
+      tag: "Instant Crypto/PayPal",
+      url: "https://freecash.com"
+    },
+    {
+      name: "Wukong $25 Milestone Bonus",
+      payout: "+50 Store Pts",
+      tag: "Verify in Discord",
+      url: "https://discord.gg/dck7DfBAy6"
+    }
+  ],
+
+  remoteJobs: [
+    {
+      role: "Remote Gaming Support",
+      pay: "USDT / Fiat",
+      applyUrl: "https://discord.gg/dck7DfBAy6"
+    },
+    {
+      role: "Indie Studio Mod & QA",
+      pay: "Remote Global",
+      applyUrl: "https://discord.gg/dck7DfBAy6"
     }
   ]
 };
