@@ -1,9 +1,10 @@
 const WUKONG_DATA = {
   discordInvite: "https://discord.gg/dck7DfBAy6",
-  
-  freecashUrl: "https://freecash.com/r/147BFD"
+  runewagerUrl: "https://runewager.com/r/huatgold",
+  castleUrl: "https://www.castle.com/r/wukong",
+  freecashUrl: "https://freecash.com/r/wukongrewards",
 
-  aiTips: 
+  aiTips: [
     {
       sport: "SOCCER • PREMIER LEAGUE",
       badge: "HIGH EDGE",
@@ -98,7 +99,7 @@ const WUKONG_DATA = {
       name: "Wukong $25 Milestone Bonus",
       payout: "+50 Store Pts",
       tag: "Verify in Discord",
-      url: "https://discord.gg/dck7DfBAy6"
+      url: "https://discord.gg"
     }
   ],
 
@@ -106,12 +107,12 @@ const WUKONG_DATA = {
     {
       role: "Remote Gaming Support",
       pay: "USDT / Fiat",
-      applyUrl: "https://discord.gg/dck7DfBAy6"
+      applyUrl: "https://discord.gg"
     },
     {
       role: "Indie Studio Mod & QA",
       pay: "Remote Global",
-      applyUrl: "https://discord.gg/dck7DfBAy6"
+      applyUrl: "https://discord.gg"
     }
   ]
 };
