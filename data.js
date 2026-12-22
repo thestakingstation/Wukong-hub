@@ -1,5 +1,6 @@
 const WUKONG_DATA = {
-  discordInvite: "",
+  discordInvite: "",discordInvite: "https://discord.gg/dck7DfBAy6",
+  
   runewagerUrl: "https://runewager.com",
   castleUrl: "https://castle.com",
 
